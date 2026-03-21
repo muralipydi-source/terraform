@@ -18,11 +18,11 @@ variable "ec2_tags"   {
 }
   
 variable  "sg_name"  {
-    default = "allow-all"
+    default = "allow-roboshop"
   }
 
  variable  "sg_description" {
-     default = "allowing all ports from internet"
+     default = "allowing all ports from internet for roboshop"
   }
    
 variable "from_port" {
@@ -40,7 +40,15 @@ variable "cidr_blocks" {
 
  variable "sg_tags" {
     default = {
-    Name = "allow-all"
+    Name = "allow-all-roboshop"
  }
+ }
+
+ variable "instances" {
+   default = ["mongodb", "redis", "mysql", "rabbitmq"]
  }
   
+   variable "environment" {
+    default = "dev"
+   
+ }
